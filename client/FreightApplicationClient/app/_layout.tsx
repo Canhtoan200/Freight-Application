@@ -61,7 +61,11 @@ export default function RootLayout() {
       >
         <Stack.Screen 
           name="index" 
-          options={{ title: '/login' }} 
+          options={{ title: 'Freight Application' }} 
+        />
+        <Stack.Screen
+          name="login"
+          options={{ title: 'Đăng nhập' }}
         />
         <Stack.Screen 
           name="(tabs)" 

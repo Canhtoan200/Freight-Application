@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#082f49" />
+  <title>Công ty TNHH Phước Tá | Vận chuyển hàng hóa đường sắt Bắc Nam</title>
+  <meta name="description"
+    content="Công ty TNHH Phước Tá chuyên vận chuyển hàng hóa đường sắt tuyến Bắc - Nam, kết hợp xe tải nhận và giao hàng tận nơi theo yêu cầu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18331489828"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18331489828');
+  </script>
+  <style>
+    :root {
+      --navy: #082f49;
+      --navy-2: #0b4165;
+      --blue: #0f6cbd;
+      --cyan: #0ea5e9;
+      --orange: #f97316;
+      --orange-2: #fb923c;
+      --green: #16a34a;
+      --red: #dc2626;
+      --ink: #102033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f6f9fc;
+      --white: #fff;
+      --shadow: 0 22px 65px rgba(8, 47, 73, .14);
+      --shadow-sm: 0 12px 32px rgba(8, 47, 73, .10)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px
+    }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+      overflow-x: hidden
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto
+    }
+
+    .section {
+      padding: 92px 0
+    }
+
+    .soft {
+      background: var(--soft)
+    }
+
+    .topbar {
+      background: #061f31;
+      color: #dbeafe;
+      font-size: 13px
+    }
+
+    .topbar-inner {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    .topbar strong {
+      color: #fff
+    }
+
+    .topbar a:hover {
+      color: #fff
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, .85)
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px
+    }
+
+    .brand-logo {
+      width: 82px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 3px;
+      box-shadow: 0 9px 24px rgba(8, 47, 73, .14);
+      border: 1px solid #e8eef4
+    }
+
+    .brand:hover .brand-logo {
+      transform: translateY(-1px);
+      box-shadow: 0 13px 30px rgba(8, 47, 73, .18)
+    }
+
+    .brand-name {
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+      font-size: 18px
+    }
+
+    .brand-name small {
+      display: block;
+      color: var(--orange);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-top: 5px
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .menu a {
+      position: relative
+    }
+
+    .menu a:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -7px;
+      height: 2px;
+      background: var(--orange);
+      transition: .2s
+    }
+
+    .menu a:hover {
+      color: var(--blue)
+    }
+
+    .menu a:hover:after {
+      right: 0
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+      white-space: nowrap
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      color: white;
+      box-shadow: 0 13px 28px rgba(249, 115, 22, .28)
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, .22)
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm)
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, .5);
+      color: #fff;
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 13px;
+      background: #eef6fb;
+      color: var(--navy);
+      font-size: 22px
+    }
+
+    .hero {
+      position: relative;
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(4, 23, 38, .97) 0%, rgba(5, 35, 56, .86) 49%, rgba(5, 35, 56, .36) 100%),
+        url('assets/van-chuyen-duong-sat.jpg') center/cover no-repeat
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 72% 22%, rgba(14, 165, 233, .22), transparent 30%), radial-gradient(circle at 20% 85%, rgba(249, 115, 22, .18), transparent 25%)
+    }
+
+    .hero-content {
+      max-width: 790px;
+      padding: 110px 0 95px
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      background: rgba(255, 255, 255, .10);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(10px)
+    }
+
+    h1 {
+      font-size: clamp(42px, 6.2vw, 78px);
+      line-height: 1.06;
+      margin: 23px 0 22px;
+      letter-spacing: -2px
+    }
+
+    .hero h1 span {
+      color: #ff9b4a
+    }
+
+    .hero-lead {
+      font-size: 19px;
+      max-width: 700px;
+      color: #e0edf6;
+      margin: 0
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin: 32px 0 36px
+    }
+
+    .hero-trust {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 800px
+    }
+
+    .trust {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: rgba(255, 255, 255, .09);
+      border-radius: 17px;
+      backdrop-filter: blur(10px)
+    }
+
+    .trust b {
+      font-size: 20px;
+      display: block;
+      color: white
+    }
+
+    .trust span {
+      font-size: 13px;
+      color: #d5e4ef
+    }
+
+    .hero-card {
+      position: absolute;
+      right: max(4%, calc((100vw - 1180px)/2));
+      bottom: 55px;
+      width: 310px;
+      background: rgba(255, 255, 255, .94);
+      color: var(--ink);
+      padding: 23px;
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(14px)
+    }
+
+    .hero-card .row {
+      display: flex;
+      gap: 13px;
+      align-items: center
+    }
+
+    .hero-card .iconbox {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #fff2e8;
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-size: 24px
+    }
+
+    .hero-card strong {
+      color: var(--navy)
+    }
+
+    .hero-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 5px 0 14px
+    }
+
+    .hero-card .btn {
+      width: 100%
+    }
+
+    .section-tag {
+      color: var(--orange);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4.4vw, 50px);
+      line-height: 1.2;
+      margin: 10px 0 14px;
+      color: var(--navy);
+      letter-spacing: -1px
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0
+    }
+
+    .section-head {
+      margin-bottom: 42px
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid #e7edf4;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(8, 47, 73, .05);
+      transition: .25s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .service-card:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: .25s
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow)
+    }
+
+    .service-card:hover:before {
+      transform: scaleX(1)
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 17px;
+      background: #eaf6ff;
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 19px
+    }
+
+    .service-card h3 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 19px
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center
+    }
+
+    .about-media {
+      position: relative
+    }
+
+    .about-main {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: var(--shadow)
+    }
+
+    .experience {
+      position: absolute;
+      left: -25px;
+      bottom: 28px;
+      background: #fff;
+      border-radius: 19px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      min-width: 190px
+    }
+
+    .experience b {
+      display: block;
+      font-size: 34px;
+      color: var(--orange);
+      line-height: 1
+    }
+
+    .experience span {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13px
+    }
+
+    .about-copy p {
+      color: var(--muted)
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 25px 0 30px
+    }
+
+    .check {
+      display: flex;
+      gap: 9px;
+      font-weight: 700;
+      color: #334155;
+      font-size: 14px
+    }
+
+    .check i {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      font-size: 13px;
+      flex: none
+    }
+
+    .stats {
+      background: linear-gradient(135deg, #06263d, #0b4d74);
+      color: white
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      text-align: center
+    }
+
+    .stat {
+      padding: 30px 18px;
+      border-right: 1px solid rgba(255, 255, 255, .14)
+    }
+
+    .stat:last-child {
+      border: 0
+    }
+
+    .stat b {
+      font-size: 42px;
+      display: block;
+      line-height: 1.1
+    }
+
+    .stat span {
+      color: #c5d9e7;
+      font-size: 14px
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 42px;
+      align-items: stretch
+    }
+
+    .why-image {
+      min-height: 520px;
+      border-radius: 28px;
+      background: linear-gradient(rgba(8, 47, 73, .18), rgba(8, 47, 73, .35)), url('Images/blog2.png') center/cover;
+      box-shadow: var(--shadow)
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px
+    }
+
+    .benefit {
+      padding: 22px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--line)
+    }
+
+    .benefit b {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 6px
+    }
+
+    .benefit span {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px
+    }
+
+    .step {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 25px 21px
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      margin-bottom: 16px
+    }
+
+    .step h3 {
+      color: var(--navy);
+      margin: 0 0 7px;
+      font-size: 18px
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0
+    }
+
+    .step:not(:last-child):after {
+      content: "→";
+      position: absolute;
+      right: -15px;
+      top: 39px;
+      color: var(--orange);
+      font-size: 22px;
+      font-weight: 900;
+      z-index: 2
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr .75fr;
+      grid-template-rows: 245px 245px;
+      gap: 14px
+    }
+
+    .gallery div {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+      background: #dbe7f0
+    }
+
+    .gallery div:hover img {
+      transform: scale(1.06)
+    }
+
+    .gallery .big {
+      grid-row: 1/3
+    }
+
+    .gallery span {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(5, 29, 46, .78);
+      color: white;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .cta-band {
+      padding: 36px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--orange), #ea580c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      box-shadow: 0 24px 60px rgba(234, 88, 12, .25)
+    }
+
+    .cta-band h2 {
+      margin: 0 0 6px;
+      font-size: 31px;
+      line-height: 1.2
+    }
+
+    .cta-band p {
+      margin: 0;
+      color: #fff7ed
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 48px;
+      align-items: start
+    }
+
+    .contact-info {
+      background: linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: #fff;
+      padding: 35px;
+      border-radius: 27px;
+      box-shadow: var(--shadow)
+    }
+
+    .contact-info h2 {
+      font-size: 34px;
+      margin: 0 0 10px
+    }
+
+    .contact-info p {
+      color: #d4e4ef
+    }
+
+    .contact-person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 15px;
+      padding: 16px;
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 17px
+    }
+
+    .contact-person small {
+      display: block;
+      color: #bfd3e1
+    }
+
+    .contact-person a {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 900
+    }
+
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 27px;
+      padding: 32px;
+      box-shadow: var(--shadow)
+    }
+
+    .form-card h2 {
+      color: var(--navy);
+      margin: 0 0 8px
+    }
+
+    .form-card>p {
+      margin-top: 0;
+      color: var(--muted)
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .field.full {
+      grid-column: 1/-1
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155
+    }
+
+    .field input,
+    .field textarea {
+      border: 1px solid #dbe3ec;
+      border-radius: 13px;
+      padding: 14px 15px;
+      outline: none;
+      transition: .2s;
+      background: #fbfdff
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, .10)
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical
+    }
+
+    .form-card .btn {
+      width: 100%;
+      margin-top: 4px
+    }
+
+    footer {
+      background: #051d2d;
+      color: #c8d9e5;
+      padding: 62px 0 25px
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .8fr 1fr;
+      gap: 42px
+    }
+
+    .footer-brand {
+      color: #fff;
+      font-weight: 900;
+      font-size: 21px
+    }
+
+    .footer-title {
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .footer-grid p,
+    .footer-grid a {
+      font-size: 14px
+    }
+
+    .footer-grid a {
+      display: block;
+      margin: 8px 0
+    }
+
+    .footer-grid a:hover {
+      color: #fff
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, .11);
+      margin-top: 38px;
+      padding-top: 20px;
+      font-size: 12px;
+      color: #91a9b9
+    }
+
+    .dock {
+      position: fixed;
+      right: 17px;
+      bottom: 17px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .dock-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 9px
+    }
+
+    .dock-label {
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: .2s;
+      pointer-events: none
+    }
+
+    .dock-item:hover .dock-label {
+      opacity: 1;
+      transform: none
+    }
+
+    .dock-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 0;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .23);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .dock-btn:hover {
+      transform: scale(1.07)
+    }
+
+    .dock-message {
+      background: var(--orange)
+    }
+
+    .dock-call {
+      background: var(--green);
+      animation: pulse 2.1s infinite
+    }
+
+    .dock-zalo {
+      background: #0877e8
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, .35), 0 14px 32px rgba(0, 0, 0, .23)
+      }
+
+      50% {
+        box-shadow: 0 0 0 13px rgba(22, 163, 74, 0), 0 14px 32px rgba(0, 0, 0, .23)
+      }
+    }
+
+    .contact-menu {
+      position: fixed;
+      right: 86px;
+      bottom: 78px;
+      width: min(370px, calc(100vw - 110px));
+      z-index: 79;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 28px 80px rgba(5, 29, 45, .28);
+      display: none
+    }
+
+    .contact-menu.show {
+      display: block;
+      animation: pop .2s ease
+    }
+
+    .contact-menu h3 {
+      margin: 0;
+      color: var(--navy)
+    }
+
+    .contact-menu>p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 12px
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      background: #f7fafc;
+      border-radius: 15px;
+      margin-top: 9px
+    }
+
+    .choice small {
+      display: block;
+      color: var(--muted)
+    }
+
+    .choice-actions {
+      display: flex;
+      gap: 7px
+    }
+
+    .choice-actions a {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900
+    }
+
+    .choice-call {
+      background: var(--green)
+    }
+
+    .choice-zalo {
+      background: #0877e8
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 18, 29, .72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px
+    }
+
+    .modal.show {
+      display: flex
+    }
+
+    .modal-card {
+      width: min(630px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 31px;
+      position: relative;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, .35)
+    }
+
+    .modal-close {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: #edf2f7;
+      font-size: 22px;
+      cursor: pointer
+    }
+
+    .modal-card h2 {
+      margin: 5px 0 6px;
+      color: var(--navy);
+      font-size: 31px
+    }
+
+    .modal-card>p {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .receiver-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0
+    }
+
+    .receiver {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px;
+      cursor: pointer
+    }
+
+    .receiver:has(input:checked) {
+      border-color: var(--orange);
+      background: #fff7ed
+    }
+
+    .receiver input {
+      width: auto;
+      margin-right: 6px
+    }
+
+    .success {
+      display: none;
+      margin-top: 13px;
+      padding: 13px;
+      border-radius: 13px;
+      background: #ecfdf3;
+      color: #166534;
+      font-size: 13px
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(9px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @media(max-width:1020px) {
+      .menu {
+        display: none
+      }
+
+      .menu-toggle {
+        display: block
+      }
+
+      .nav-actions .btn-green {
+        display: none
+      }
+
+      .hero-card {
+        display: none
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .about,
+      .why-grid,
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .about-main {
+        height: 480px
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .step:after {
+        display: none
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .footer-grid>div:first-child {
+        grid-column: 1/-1
+      }
+    }
+
+    @media(max-width:680px) {
+      .topbar-inner {
+        padding: 7px 0
+      }
+
+      .topbar-inner>div:last-child {
+        display: none
+      }
+
+      .brand {
+        min-width: auto
+      }
+
+      .brand-logo {
+        width: 64px;
+        height: 48px;
+        border-radius: 9px
+      }
+
+      .brand-name {
+        font-size: 14px
+      }
+
+      .nav-actions .btn-orange {
+        display: none
+      }
+
+      .hero {
+        min-height: 660px;
+        background-position: 62% center
+      }
+
+      .hero-content {
+        padding: 82px 0 78px
+      }
+
+      h1 {
+        font-size: 43px;
+        letter-spacing: -1px
+      }
+
+      .hero-lead {
+        font-size: 16px
+      }
+
+      .hero-actions .btn {
+        width: 100%
+      }
+
+      .hero-trust {
+        grid-template-columns: 1fr
+      }
+
+      .section {
+        padding: 70px 0
+      }
+
+      .service-grid,
+      .benefits,
+      .stat-grid,
+      .steps,
+      .form-grid,
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .13)
+      }
+
+      .stat:last-child {
+        border-bottom: 0
+      }
+
+      .about-main {
+        height: 360px
+      }
+
+      .experience {
+        left: 14px
+      }
+
+      .check-grid {
+        grid-template-columns: 1fr
+      }
+
+      .gallery {
+        display: block
+      }
+
+      .gallery div {
+        height: 230px;
+        margin-bottom: 12px
+      }
+
+      .cta-band {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 27px
+      }
+
+      .cta-actions,
+      .cta-actions .btn {
+        width: 100%
+      }
+
+      .field.full {
+        grid-column: auto
+      }
+
+      .receiver-grid {
+        grid-template-columns: 1fr
+      }
+
+      .dock {
+        right: 11px;
+        bottom: 11px
+      }
+
+      .dock-label {
+        display: none
+      }
+
+      .dock-btn {
+        width: 52px;
+        height: 52px
+      }
+
+      .contact-menu {
+        right: 70px;
+        bottom: 70px;
+        width: calc(100vw - 92px)
+      }
+
+      .modal-card {
+        padding: 26px 17px
+      }
+
+      .contact-info,
+      .form-card {
+        padding: 25px
+      }
+    }
+
+    /* Thanh liên hệ luôn hiển thị */
+    .contact-strip {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      z-index: 78;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .97);
+      border: 1px solid #dbe5ee;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 18px 55px rgba(5, 29, 45, .24);
+      backdrop-filter: blur(14px)
+    }
+
+    .contact-strip a,
+    .contact-strip button {
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap
+    }
+
+    .strip-call {
+      background: #16a34a
+    }
+
+    .strip-zalo {
+      background: #0877e8
+    }
+
+    .strip-consult {
+      background: linear-gradient(135deg, var(--orange), var(--orange-2))
+    }
+
+    .mobile-contact-bar {
+      display: none
+    }
+
+    @media(min-width:681px) {
+      body {
+        padding-bottom: 88px
+      }
+
+      .dock {
+        bottom: 92px
+      }
+
+      .contact-menu {
+        bottom: 150px
+      }
+    }
+
+    @media(max-width:680px) {
+      body {
+        padding-bottom: 76px
+      }
+
+      .dock,
+      .contact-strip {
+        display: none !important
+      }
+
+      .mobile-contact-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 120;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        background: #fff;
+        border-top: 1px solid #dbe5ee;
+        box-shadow: 0 -10px 30px rgba(5, 29, 45, .16);
+        padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+        gap: 7px
+      }
+
+      .mobile-contact-bar a,
+      .mobile-contact-bar button {
+        min-height: 52px;
+        border: 0;
+        border-radius: 12px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 12px;
+        line-height: 1.15;
+        gap: 3px
+      }
+
+      .mobile-contact-bar b {
+        font-size: 19px;
+        line-height: 1
+      }
+
+      .mobile-call {
+        background: #16a34a
+      }
+
+      .mobile-zalo {
+        background: #0877e8
+      }
+
+      .mobile-consult {
+        background: linear-gradient(135deg, var(--orange), var(--orange-2))
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>🚂 Vận chuyển đường sắt <strong>Bắc – Nam</strong></div>
+      <div>Hotline báo giá: <a href="tel:0908473406"><strong>0908 473 406 – Anh Toàn</strong></a> · Hỗ trợ: <a
+          href="tel:0937067986">0937 067 986 – Cô Loan</a></div>
+    </div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Công ty TNHH Phước Tá"><img class="brand-logo"
+          src="Images/logo.jpg" alt="Logo cũ Công ty TNHH Phước Tá">
+        <div class="brand-name">CÔNG TY TNHH PHƯỚC TÁ<small>VẬN TẢI ĐƯỜNG SẮT BẮC – NAM</small></div>
+      </a>
+      <nav class="menu"><a href="#gioi-thieu">Giới thiệu</a><a href="#dich-vu">Dịch vụ</a><a href="#loi-ich">Lợi
+          thế</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a></nav>
+      <div class="nav-actions"><a class="btn btn-green" href="tel:0908473406">☎ Gọi Anh Toàn</a><button
+          class="btn btn-orange" onclick="openLeadModal()">Nhận báo giá</button><button class="menu-toggle"
+          onclick="document.getElementById('mobileMenu').classList.toggle('show')">☰</button></div>
+    </div>
+    <div id="mobileMenu" style="display:none"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="pill">✓ Thành lập từ năm 2011 · Hỗ trợ Tiếp nhận nhanh</div>
+          <h1>VẬN CHUYỂN HÀNG HÓA <span>ĐƯỜNG SẮT</span> BẮC – NAM</h1>
+          <p class="hero-lead">Giải pháp vận chuyển Bắc – Nam an toàn, theo tiến độ đã xác nhận và phù hợp nhu cầu. Nhận
+            hàng tận nơi, giao hàng tận địa chỉ theo yêu cầu.</p>
+          <div class="hero-actions"><button class="btn btn-orange" onclick="openLeadModal()">📋 NHẬN BÁO GIÁ
+              NHANH</button><a class="btn btn-outline-light" href="tel:0908473406">☎ 0908 473 406</a><a
+              class="btn btn-outline-light" href="https://zalo.me/0908473406" target="_blank" rel="noopener">Z NHẮN
+              ZALO</a></div>
+          <div class="hero-trust">
+            <div class="trust"><b>14+ năm</b><span>Kinh nghiệm vận tải thực tế</span></div>
+            <div class="trust"><b>2 đầu Bắc – Nam</b><span>Mạng lưới Bắc – Nam</span></div>
+            <div class="trust"><b>Tiếp nhận nhanh</b><span>Tiếp nhận tư vấn và báo giá</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="row">
+          <div class="iconbox">📦</div>
+          <div><strong>Cần gửi hàng gấp?</strong>
+            <p>Gửi nhanh thông tin lô hàng, Phước Tá sẽ tư vấn phương án phù hợp.</p>
+          </div>
+        </div><button class="btn btn-orange" onclick="openLeadModal()">ĐỂ LẠI THÔNG TIN</button>
+      </div>
+    </section>
+
+    <section id="dich-vu" class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Dịch vụ chủ lực</div>
+          <h2 class="section-title">Giải pháp vận chuyển linh hoạt cho mọi loại hàng</h2>
+          <p class="section-desc">Kết hợp vận tải đường sắt và xe tải giao nhận giúp phù hợp nhu cầu, đảm bảo an toàn và
+            phù hợp từng nhu cầu thực tế.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">🚂</div>
+            <h3>Vận chuyển đường sắt</h3>
+            <p>Nhận vận chuyển hàng hóa Bắc – Nam bằng toa tàu phù hợp từng loại hàng.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🚛</div>
+            <h3>Giao nhận tận nơi</h3>
+            <p>Xe tải nhận hàng tại kho và giao đến địa chỉ người nhận theo yêu cầu.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📦</div>
+            <h3>Hàng lẻ – hàng ghép</h3>
+            <p>Giải pháp tiết kiệm cho đơn hàng vừa và nhỏ với lịch vận chuyển linh hoạt.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🏭</div>
+            <h3>Máy móc – công nghiệp</h3>
+            <p>Vận chuyển thiết bị, vật tư, máy móc và hàng sản xuất khối lượng lớn.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🧱</div>
+            <h3>Hàng công trình</h3>
+            <p>Tiếp nhận vật liệu, sắt thép, thiết bị xây dựng và hàng cồng kềnh theo tuyến.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📋</div>
+            <h3>Tư vấn phương án</h3>
+            <p>Khảo sát nhu cầu, đề xuất lộ trình và báo giá rõ ràng trước khi nhận hàng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gioi-thieu" class="section">
+      <div class="container about">
+        <div class="about-media"><img class="about-main" src="Images/van-phong-2.jpg"
+            alt="Hoạt động vận chuyển hàng hóa">
+          <div class="experience"><b>2011</b><span>Năm thành lập doanh nghiệp</span></div>
+        </div>
+        <div class="about-copy">
+          <div class="section-tag">Về Phước Tá</div>
+          <h2 class="section-title">Đối tác vận chuyển đáng tin cậy của doanh nghiệp</h2>
+          <p><strong>Công ty TNHH Phước Tá</strong> hoạt động trong lĩnh vực vận chuyển hàng hóa đường sắt kết hợp giao
+            nhận bằng xe tải. Chúng tôi chú trọng quy trình rõ ràng, hỗ trợ nhanh, an toàn hàng hóa và đồng hành lâu dài
+            cùng khách hàng.</p>
+          <div class="check-grid">
+            <div class="check"><i>✓</i>MST: 0311270400</div>
+            <div class="check"><i>✓</i>Thành lập từ năm 2011</div>
+            <div class="check"><i>✓</i>Giao nhận hai đầu</div>
+            <div class="check"><i>✓</i>Tư vấn tuyến phù hợp</div>
+            <div class="check"><i>✓</i>Báo giá minh bạch</div>
+            <div class="check"><i>✓</i>Hỗ trợ xuyên suốt</div>
+          </div><button class="btn btn-orange" onclick="openLeadModal()">Yêu cầu tư vấn</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats">
+      <div class="container stat-grid">
+        <div class="stat"><b>14+</b><span>Năm kinh nghiệm</span></div>
+        <div class="stat"><b>2 đầu Bắc – Nam</b><span>Bắc – Nam</span></div>
+        <div class="stat"><b>2 chiều</b><span>Nhận và giao tận nơi</span></div>
+        <div class="stat"><b>Tiếp nhận nhanh</b><span>Tiếp nhận liên hệ</span></div>
+      </div>
+    </section>
+
+    <section id="loi-ich" class="section">
+      <div class="container why-grid">
+        <div class="why-image"></div>
+        <div>
+          <div class="section-head">
+            <div class="section-tag">Vì sao chọn Phước Tá</div>
+            <h2 class="section-title">Tối ưu từ phương án đến khâu bàn giao</h2>
+            <p class="section-desc">Mỗi lô hàng đều được tiếp nhận thông tin, tư vấn tuyến, thống nhất chi phí và theo
+              dõi trong suốt quá trình vận chuyển.</p>
+          </div>
+          <div class="benefits">
+            <div class="benefit"><b>✓ Chi phí hợp lý</b><span>Tối ưu phương án theo loại hàng, khối lượng và tuyến vận
+                chuyển.</span></div>
+            <div class="benefit"><b>✓ Giao nhận linh hoạt</b><span>Hỗ trợ ga – ga, kho – ga, ga – kho hoặc kho –
+                kho.</span></div>
+            <div class="benefit"><b>✓ Quy trình rõ ràng</b><span>Xác nhận thông tin, tiến độ và điều kiện giao nhận
+                trước khi vận chuyển.</span></div>
+            <div class="benefit"><b>✓ Hỗ trợ nhanh</b><span>Hai số điện thoại kinh doanh tiếp nhận tư vấn và báo giá
+                trực tiếp.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quy-trinh" class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Quy trình làm việc</div>
+          <h2 class="section-title">5 bước rõ ràng từ yêu cầu đến giao hàng</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Tiếp nhận</h3>
+            <p>Ghi nhận loại hàng, khối lượng, kích thước và tuyến vận chuyển.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Tư vấn</h3>
+            <p>Đề xuất phương án ga – ga hoặc kho – kho phù hợp.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Báo giá</h3>
+            <p>Xác nhận chi phí, thời gian và điều kiện giao nhận.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Vận chuyển</h3>
+            <p>Tổ chức nhận hàng, xếp hàng và theo dõi hành trình.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <h3>Bàn giao</h3>
+            <p>Giao hàng, kiểm tra và hoàn tất chứng từ liên quan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-tag">Năng lực vận chuyển</div>
+          <h2 class="section-title">Hình ảnh trực quan, tạo niềm tin ngay từ lần đầu</h2>
+        </div>
+        <div class="gallery">
+          <div class="big"><img src="Images/doi-xe.jpg" alt="Đội xe giao nhận Công ty Phước Tá"><span>Đội xe giao nhận
+              Phước Tá</span></div>
+          <div><img src="assets/van-chuyen-duong-sat.jpg" alt="Vận chuyển hàng hóa đường sắt Bắc Nam"><span>Vận tải
+              đường sắt Bắc – Nam</span></div>
+          <div><img src="Images/xe-tai-ga.jpg" alt="Xe tải giao nhận tại ga"><span>Giao nhận hàng tại ga</span></div>
+          <div><img src="Images/van-phong.jpg" alt="Văn phòng Công ty TNHH Phước Tá"><span>Văn phòng Phước Tá</span>
+          </div>
+          <div><img src="assets/van-phong-2.jpg" alt="Hoạt động tại Công ty Phước Tá"><span>Hình ảnh doanh nghiệp thực
+              tế</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Cần báo giá cho lô hàng của bạn?</h2>
+            <p>Gửi thông tin ngay để được tư vấn tuyến vận chuyển và chi phí phù hợp.</p>
+          </div>
+          <div class="cta-actions"><a class="btn btn-white" href="tel:0908473406">☎ Gọi Mr. Toàn</a><button
+              class="btn btn-outline-light" onclick="openLeadModal()">✉ Để lại thông tin</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lien-he" class="section soft">
+      <div class="container contact">
+        <div class="contact-info">
+          <div class="section-tag" style="color:#ffb47a">Liên hệ nhanh</div>
+          <h2>Kết nối với phòng kinh doanh Phước Tá</h2>
+          <p>Chọn chuyên viên phù hợp để gọi điện hoặc nhắn Zalo trực tiếp.</p>
+          <div class="contact-person" style="border:2px solid #f97316">
+            <div><strong>Mr. Toàn · Liên hệ báo giá chính</strong><small>0908 473 406</small></div><a
+              href="tel:0908473406">☎</a>
+          </div>
+          <div class="contact-person">
+            <div><strong>Ms. Loan · Hỗ trợ</strong><small>0937 067 986</small></div><a href="tel:0937067986">☎</a>
+          </div>
+          <p style="margin-top:22px"><strong>Địa chỉ:</strong><br>94/1 Phan Đăng Lưu, Phường 5, Quận Phú Nhuận, TP.HCM
+          </p>
+        </div>
+        <div class="form-card">
+          <h2>Yêu cầu báo giá</h2>
+          <p>Điền thông tin lô hàng. Yêu cầu báo giá sẽ được soạn sẵn để gửi trực tiếp đến Mr. Toàn – 0908 473 406.</p>
+          <form class="form-grid" onsubmit="sendInlineLead(event)">
+            <div class="field"><label>Họ và tên</label><input id="inlineName" required placeholder="Nguyễn Văn A"></div>
+            <div class="field"><label>Số điện thoại</label><input id="inlinePhone" required type="tel"
+                placeholder="09xx xxx xxx"></div>
+            <div class="field"><label>Điểm nhận hàng</label><input id="inlineFrom" placeholder="TP.HCM"></div>
+            <div class="field"><label>Điểm giao hàng</label><input id="inlineTo" placeholder="Hà Nội"></div>
+            <div class="field full"><label>Thông tin hàng hóa</label><textarea id="inlineDetail" required
+                placeholder="Loại hàng, khối lượng, kích thước hoặc yêu cầu khác"></textarea></div>
+            <div class="field full" style="font-size:12px;color:#64748b"><label
+                style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input required type="checkbox"
+                  style="width:auto;margin-top:4px"> Tôi đồng ý để Công ty TNHH Phước Tá sử dụng thông tin này nhằm liên
+                hệ tư vấn và báo giá.</label></div>
+            <div class="field full"><button class="btn btn-orange" type="submit">GỬI YÊU CẦU CHO MR. TOÀN</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div
+          style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:22px;color:#475569;font-size:13px">
+          <strong style="color:#082f49">Thông tin minh bạch:</strong>
+          Nội dung trên website dùng để giới thiệu dịch vụ vận chuyển của Công ty TNHH Phước Tá. Giá cước, thời gian
+          giao nhận và phương án vận chuyển được xác nhận theo từng lô hàng. Hình ảnh doanh nghiệp chỉ sử dụng khi công
+          ty có quyền sở hữu hoặc được phép sử dụng.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">CÔNG TY TNHH PHƯỚC TÁ</div>
+          <p>Chuyên vận chuyển hàng hóa đường sắt kết hợp xe tải giao nhận Bắc – Nam.</p>
+          <p>MST: 0311270400</p>
+        </div>
+        <div>
+          <div class="footer-title">Liên hệ</div><a href="tel:0908473406"><strong>0908 473 406 – Mr. Toàn (Báo
+              giá)</strong></a><a href="https://zalo.me/0908473406" target="_blank" rel="noopener">Zalo Mr. Toàn</a><a
+            href="tel:0937067986">0937 067 986 – Ms. Loan (Hỗ trợ)</a>
+        </div>
+        <div>
+          <div class="footer-title">Thông tin doanh nghiệp</div>
+          <p>94/1 Phan Đăng Lưu, Phường 5, Quận Phú Nhuận, TP.HCM</p>
+          <p>Vận chuyển hàng hóa đường sắt tuyến Bắc – Nam.</p>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Công ty TNHH Phước Tá. Website giới thiệu dịch vụ vận chuyển tuyến Bắc – Nam. Không
+        sử dụng hình ảnh, logo hoặc nhãn hiệu của bên thứ ba khi chưa được phép.</div>
+    </div>
+  </footer>
+
+
+  <div class="contact-strip" aria-label="Liên hệ nhanh">
+    <a class="strip-call" href="tel:0908473406">☎ Gọi 0908 473 406</a>
+    <a class="strip-zalo" href="https://zalo.me/0908473406" target="_blank" rel="noopener">Z Nhắn Zalo</a>
+    <button class="strip-consult" onclick="openLeadModal()">✉ Tư vấn báo giá</button>
+  </div>
+
+  <div class="mobile-contact-bar" aria-label="Liên hệ nhanh trên điện thoại">
+    <a class="mobile-call" href="tel:0908473406"><b>☎</b><span>GỌI MR. TOÀN</span></a>
+    <a class="mobile-zalo" href="https://zalo.me/0908473406" target="_blank" rel="noopener"><b>Z</b><span>ZALO MR.
+        TOÀN</span></a>
+    <button class="mobile-consult" onclick="openLeadModal()"><b>✉</b><span>TƯ VẤN</span></button>
+  </div>
+
+  <div class="contact-menu" id="contactMenu">
+    <h3>Kết nối Phước Tá</h3>
+    <p>Chọn gọi điện hoặc nhắn Zalo trực tiếp.</p>
+    <div class="choice" style="border:2px solid #f97316">
+      <div><strong>Mr. Toàn · Báo giá chính</strong><small>0908 473 406</small></div>
+      <div class="choice-actions"><a class="choice-call" href="tel:0908473406">☎</a><a class="choice-zalo"
+          href="https://zalo.me/0908473406" target="_blank" rel="noopener">Z</a></div>
+    </div>
+    <div class="choice">
+      <div><strong>Ms. Loan · Hỗ trợ</strong><small>0937 067 986</small></div>
+      <div class="choice-actions"><a class="choice-call" href="tel:0937067986">☎</a><a class="choice-zalo"
+          href="https://zalo.me/0937067986" target="_blank" rel="noopener">Z</a></div>
+    </div>
+  </div>
+  <div class="dock">
+    <div class="dock-item"><span class="dock-label">Để lại thông tin</span><button class="dock-btn dock-message"
+        onclick="openLeadModal()">✉</button></div>
+    <div class="dock-item"><span class="dock-label">Gọi phòng kinh doanh</span><button class="dock-btn dock-call"
+        onclick="toggleContactMenu()">☎</button></div>
+    <div class="dock-item"><span class="dock-label">Nhắn Zalo</span><button class="dock-btn dock-zalo"
+        onclick="toggleContactMenu()">Z</button></div>
+  </div>
+
+  <div class="modal" id="leadModal" onclick="backdropClose(event)">
+    <div class="modal-card"><button class="modal-close" onclick="closeLeadModal()">×</button>
+      <div class="section-tag">Tư vấn vận chuyển</div>
+      <h2>Để lại thông tin cho Phước Tá</h2>
+      <p>Trên điện thoại, hệ thống sẽ mở ứng dụng SMS với nội dung đã soạn sẵn.</p>
+      <div class="receiver-grid"><label class="receiver"><input type="radio" name="receiver" value="0908473406"
+            checked><strong>Mr. Toàn · Báo giá chính</strong><br><small>0908 473 406</small></label><label
+          class="receiver"><input type="radio" name="receiver" value="0937067986"><strong>Ms. Loan · Hỗ
+            trợ</strong><br><small>0937 067 986</small></label></div>
+      <form class="form-grid" onsubmit="sendLeadMessage(event)">
+        <div class="field"><label>Họ và tên</label><input id="leadName" required></div>
+        <div class="field"><label>Số điện thoại</label><input id="leadPhone" required type="tel"></div>
+        <div class="field"><label>Điểm nhận</label><input id="leadFrom"></div>
+        <div class="field"><label>Điểm giao</label><input id="leadTo"></div>
+        <div class="field full"><label>Thông tin hàng hóa</label><textarea id="leadDetail" required></textarea></div>
+        <div class="field full"><button class="btn btn-orange" type="submit">GỬI TIN NHẮN CHO MR. TOÀN</button></div>
+      </form>
+      <div class="success" id="successBox">Đã chuẩn bị nội dung tin nhắn. Vui lòng bấm gửi trong ứng dụng SMS.</div>
+    </div>
+  </div>
+
+  <script>
+    gtag('event', 'conversion', {'send_to': 'AW-18331489828/HCuXCNnZntMcEKSskaVE'});
+    const leadModal = document.getElementById('leadModal'); const contactMenu = document.getElementById('contactMenu');
+    function openLeadModal() { contactMenu.classList.remove('show'); leadModal.classList.add('show'); document.body.style.overflow = 'hidden' }
+    function closeLeadModal() { leadModal.classList.remove('show'); document.body.style.overflow = '' }
+    function backdropClose(e) { if (e.target === leadModal) closeLeadModal() }
+    function toggleContactMenu() { contactMenu.classList.toggle('show') }
+    function buildMessage(name, phone, from, to, detail) { return `KHÁCH HÀNG CẦN BÁO GIÁ PHƯỚC TÁ\nHọ tên: ${name}\nSĐT: ${phone}\nĐiểm nhận: ${from || 'Chưa cung cấp'}\nĐiểm giao: ${to || 'Chưa cung cấp'}\nThông tin hàng: ${detail}` }
+    function openSms(receiver, message) { const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?'; window.location.href = `sms:${receiver}${sep}body=${encodeURIComponent(message)}` }
+    function sendLeadMessage(e) { e.preventDefault(); const receiver = document.querySelector('input[name="receiver"]:checked').value; const msg = buildMessage(leadName.value.trim(), leadPhone.value.trim(), leadFrom.value.trim(), leadTo.value.trim(), leadDetail.value.trim()); successBox.style.display = 'block'; setTimeout(() => openSms(receiver, msg), 300) }
+    function sendInlineLead(e) { e.preventDefault(); const msg = buildMessage(inlineName.value.trim(), inlinePhone.value.trim(), inlineFrom.value.trim(), inlineTo.value.trim(), inlineDetail.value.trim()); openSms('0908473406', msg) }
+    document.addEventListener('click', e => { if (!e.target.closest('.contact-menu') && !e.target.closest('.dock')) contactMenu.classList.remove('show') }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLeadModal() });
+  </script>
+</body>
+
+</html>
