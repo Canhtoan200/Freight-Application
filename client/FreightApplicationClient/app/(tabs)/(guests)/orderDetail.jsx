@@ -245,6 +245,8 @@ export default function OrderDetail() {
                 <Text style={styles.value}>{order.wagon_number || "Chưa có"}</Text>
                 <Text style={styles.label}>Ngày chạy:</Text>
                 <Text style={styles.value}>{order.wagon_departure_date || "Chưa có"}</Text>
+                <Text style={styles.label}>Vị trí đơn hàng trên toa:</Text>
+                <Text style={styles.value}>{order.order_position || "Chưa cập nhật"}</Text>
             </View>
             <View style={styles.section}>
                 <Text style={styles.label}>Ghi chú:</Text>

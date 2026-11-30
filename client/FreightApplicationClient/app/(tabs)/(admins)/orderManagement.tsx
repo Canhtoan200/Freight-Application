@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
-import { ScrollView, StyleSheet, Text, View, ActivityIndicator, Alert, TouchableOpacity } from "react-native";
-import { useLocalSearchParams } from "expo-router";
-import { useRouter } from 'expo-router';
+import React, { useState, useEffect, useCallback } from "react";
+import { ScrollView, StyleSheet, Text, View, ActivityIndicator, Alert, TouchableOpacity, TextInput } from "react-native";
+import { useLocalSearchParams, useRouter, useSegments } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 type Order = {
     OrderID: number;
@@ -29,14 +29,19 @@ type Order = {
     delivery_driver_phone_number?: string;
     wagon_number?: string;
     wagon_departure_date?: string;
+    order_position?: string | null;
     note?: string;
 };
 
 export default function OrderManagement() {
     const router = useRouter();
     const { orderId } = useLocalSearchParams();
+    const segments = useSegments();
+    const isQAStaff = segments.some((segment) => String(segment) === "(QAStaffs)");
     const [order, setOrder] = useState<Order | null>(null);
     const [loading, setLoading] = useState(true);
+    const [orderPosition, setOrderPosition] = useState("");
+    const [savingPosition, setSavingPosition] = useState(false);
 
     const goBack = () => {
         if (router.canGoBack && router.canGoBack()) {
@@ -46,34 +51,86 @@ export default function OrderManagement() {
         }
     };
 
+    const refreshOrder = useCallback(async () => {
+        if (!orderId) throw new Error("Thiếu mã đơn hàng.");
+        const response = await fetch("https://freight-application-server.onrender.com/api/v1/orders/getAllOrders");
+        const data = await response.json() as { data?: Order[] };
+        if (!response.ok || !Array.isArray(data.data)) {
+            throw new Error("Không thể tải lại chi tiết đơn hàng.");
+        }
+        const foundOrder = data.data.find((item) => String(item.OrderID) === String(orderId));
+        if (!foundOrder) throw new Error("Không tìm thấy đơn hàng.");
+        setOrder(foundOrder);
+        setOrderPosition(foundOrder.order_position || "");
+    }, [orderId]);
+
     useEffect(() => {
-        const fetchOrderDetail = async () => {
-            if (!orderId) {
-                setLoading(false);
+        let active = true;
+        setLoading(true);
+        refreshOrder()
+            .catch((error) => {
+                console.error("Không thể tải chi tiết đơn hàng:", error);
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+        return () => { active = false; };
+    }, [refreshOrder]);
+
+    const saveOrderPosition = async () => {
+        if (!order || savingPosition) return;
+        const value = orderPosition.trim();
+        if (value.length > 45) {
+            Alert.alert("Dữ liệu không hợp lệ", "Vị trí đơn hàng trên toa tối đa 45 ký tự.");
+            return;
+        }
+
+        setSavingPosition(true);
+        try {
+            const rawUser = await AsyncStorage.getItem("userToken");
+            const user = rawUser ? JSON.parse(rawUser) as { token?: string } : null;
+            if (!user?.token) throw new Error("Vui lòng đăng nhập lại.");
+
+            const response = await fetch(
+                `https://freight-application-server.onrender.com/api/v1/orders/qa/${order.OrderID}/position`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${user.token}`,
+                    },
+                    body: JSON.stringify({ order_position: value }),
+                }
+            );
+            const body = await response.text();
+            let data: { message?: string };
+            try {
+                data = JSON.parse(body) as { message?: string };
+            } catch {
+                if (response.status === 404) {
+                    throw new Error("API cập nhật vị trí QA chưa được triển khai trên máy chủ.");
+                }
+                throw new Error(`Máy chủ trả dữ liệu không hợp lệ (HTTP ${response.status}).`);
+            }
+            if (!response.ok) throw new Error(data.message || "Không thể cập nhật vị trí trên toa.");
+
+            setOrder((current) => current ? { ...current, order_position: value } : current);
+            setOrderPosition(value);
+            try {
+                await refreshOrder();
+            } catch (refreshError) {
+                console.error("Đã lưu vị trí nhưng không thể tải lại đơn hàng:", refreshError);
+                Alert.alert("Đã lưu vị trí", "Không thể làm mới thông tin đơn hàng. Hãy tải lại trang để xem dữ liệu mới nhất.");
                 return;
             }
-
-            try {
-                const response = await fetch("https://freight-application-server.onrender.com/api/v1/orders/getAllOrders");
-                const data = await response.json();
-                const orders: Order[] = data.data || [];
-                const foundOrder = orders.find((item) => String(item.OrderID) === String(orderId));
-
-                if (foundOrder) {
-                    setOrder(foundOrder);
-                } else {
-                    console.log("Không tìm thấy", "Đơn hàng không tồn tại hoặc đã bị xóa.");
-                }
-            } catch (error) {
-                console.error(error);
-                console.log("Lỗi kết nối", "Không thể tải chi tiết đơn hàng.");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchOrderDetail();
-    }, [orderId]);
+            Alert.alert("Thành công", "Đã cập nhật vị trí đơn hàng trên toa.");
+        } catch (error) {
+            console.error("Không thể cập nhật vị trí đơn hàng trên toa:", error);
+            Alert.alert("Lỗi", error instanceof Error ? error.message : "Không thể cập nhật vị trí trên toa.");
+        } finally {
+            setSavingPosition(false);
+        }
+    };
 
     if (loading) {
         return (
@@ -170,6 +227,33 @@ export default function OrderManagement() {
                 <Text style={styles.value}>{order.wagon_departure_date || "Chưa có"}</Text>
             </View>
             <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Vị trí đơn hàng trên toa</Text>
+                <Text style={styles.label}>Vị trí đã lưu:</Text>
+                <Text style={styles.value}>{order.order_position || "Chưa cập nhật"}</Text>
+                {isQAStaff && (
+                    <>
+                    <Text style={styles.label}>Chỉnh sửa vị trí:</Text>
+                    <TextInput
+                        style={styles.positionInput}
+                        value={orderPosition}
+                        onChangeText={setOrderPosition}
+                        placeholder="Nhập vị trí đơn hàng trên toa"
+                        maxLength={45}
+                        accessibilityLabel="Vị trí đơn hàng trên toa"
+                    />
+                    <TouchableOpacity
+                        style={[styles.savePositionButton, savingPosition && styles.disabledButton]}
+                        onPress={saveOrderPosition}
+                        disabled={savingPosition}
+                    >
+                        <Text style={styles.savePositionButtonText}>
+                            {savingPosition ? "Đang lưu..." : "Lưu vị trí"}
+                        </Text>
+                    </TouchableOpacity>
+                    </>
+                )}
+            </View>
+            <View style={styles.section}>
                 <Text style={styles.label}>Ghi chú:</Text>
                 <Text style={styles.value}>{order.note || "Không có"}</Text>
             </View>
@@ -241,5 +325,30 @@ const styles = StyleSheet.create({
         color: '#fff',
         fontWeight: '600',
         fontSize: 14,
+    },
+    positionInput: {
+        minHeight: 42,
+        marginTop: 8,
+        paddingHorizontal: 10,
+        borderWidth: 1,
+        borderColor: '#bbb',
+        borderRadius: 6,
+        backgroundColor: '#fff',
+        color: '#333',
+    },
+    savePositionButton: {
+        marginTop: 10,
+        paddingVertical: 10,
+        paddingHorizontal: 14,
+        borderRadius: 6,
+        alignItems: 'center',
+        backgroundColor: '#007AFF',
+    },
+    disabledButton: {
+        opacity: 0.6,
+    },
+    savePositionButtonText: {
+        color: '#fff',
+        fontWeight: '600',
     },
 });

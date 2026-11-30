@@ -33,9 +33,12 @@ export default function AdminHome() {
   const router = useRouter();
   const segments = useSegments();
   const isBusinessPartner = segments.some((segment) => String(segment) === "(businessPartners)");
+  const isQAStaff = segments.some((segment) => String(segment) === "(QAStaffs)");
   const routePrefix = isBusinessPartner
     ? "/(tabs)/(businessPartners)"
-    : "/(tabs)/(admins)";
+    : isQAStaff
+      ? "/(tabs)/(QAStaffs)"
+      : "/(tabs)/(admins)";
   const [orders, setOrders] = useState<Order[]>([]);
   const [wagons, setWagons] = useState<Wagon[]>([]);
   const [wagonOrderMap, setWagonOrderMap] = useState<Record<number, Order[]>>({});

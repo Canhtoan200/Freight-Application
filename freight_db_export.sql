@@ -22,6 +22,7 @@ SET @@SESSION.SQL_LOG_BIN= 0;
 --
 
 SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '14fe7ccd-33d8-11f1-8b70-6a747bcbd312:1-113,
+23646a50-e8b1-11f1-bea0-f2754cc3fb75:1-16,
 2c4dd50e-6898-11f1-9de4-722862c2b597:1-15,
 3df9c762-2f10-11f1-aa65-8ee428239ae2:1-35,
 4650cd60-e3c7-11f1-a3b3-be93f6047429:1-15,
@@ -253,6 +254,7 @@ CREATE TABLE `shipping_orders` (
   `wagon_number` varchar(50) DEFAULT NULL,
   `wagon_departure_date` datetime DEFAULT NULL,
   `wagon_arrival_date` datetime DEFAULT NULL,
+  `order_position` varchar(45) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `organization` varchar(255) DEFAULT NULL,
   `receiving_driver_name` varchar(100) DEFAULT NULL,
@@ -271,7 +273,7 @@ CREATE TABLE `shipping_orders` (
 
 LOCK TABLES `shipping_orders` WRITE;
 /*!40000 ALTER TABLE `shipping_orders` DISABLE KEYS */;
-INSERT INTO `shipping_orders` VALUES (1,'Sợi','2026-10-28 10:27:29','Hồng Phát','Vinatex','Ga Sóng Thần, An Bình, Dĩ An, Bình Dương','KCN Dệt may Phố Nối B, Xã Nguyễn Văn Linh, Hưng Yên','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã giao hàng',NULL,NULL,NULL,'Trần Văn Sơn','50H 19249','0981391557','231542','2026-10-26 10:39:00','2026-10-30 10:39:00','2026-10-26 03:07:10','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557','Vũ Văn Mạnh','50H 17187','0976275364'),(2,'Máy móc','2026-10-31 16:03:49','Cty Phuoc Ta','Cty Giang Toan','Ga Sóng Thần','Hà Nội','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã giao hàng',NULL,NULL,NULL,NULL,NULL,NULL,'232252','2026-10-31 23:01:00','2026-11-04 23:01:00','2026-10-30 04:22:18','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557','Vũ Văn Mạnh','50H 17187','0976275364'),(3,'Sợi','2026-11-01 09:01:05','Hồng Phát','Vinatex','Ga Sóng Thần','KCN Dệt may Phố Nối B, Xã Nguyễn Văn Linh, Hưng Yên','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã nhận hàng',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-01 08:59:56','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557',NULL,NULL,NULL);
+INSERT INTO `shipping_orders` VALUES (1,'Sợi','2026-10-28 10:27:29','Hồng Phát','Vinatex','Ga Sóng Thần, An Bình, Dĩ An, Bình Dương','KCN Dệt may Phố Nối B, Xã Nguyễn Văn Linh, Hưng Yên','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã giao hàng',NULL,NULL,NULL,'Trần Văn Sơn','50H 19249','0981391557','231542','2026-10-26 10:39:00','2026-10-30 10:39:00',NULL,'2026-10-26 03:07:10','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557','Vũ Văn Mạnh','50H 17187','0976275364'),(2,'Máy móc','2026-10-31 16:03:49','Cty Phuoc Ta','Cty Giang Toan','Ga Sóng Thần','Hà Nội','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã giao hàng',NULL,NULL,NULL,NULL,NULL,NULL,'232252','2026-10-31 23:01:00','2026-11-04 23:01:00',NULL,'2026-10-30 04:22:18','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557','Vũ Văn Mạnh','50H 17187','0976275364'),(3,'Sợi','2026-11-01 09:01:05','Hồng Phát','Vinatex','Ga Sóng Thần','KCN Dệt may Phố Nối B, Xã Nguyễn Văn Linh, Hưng Yên','0908473406','0908473406',10,100.00,0.00,'','ngang',NULL,'Đã nhận hàng',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'2026-11-01 08:59:56','Cty Phước Tá','Trần Văn Sơn','50H 19249','0981391557',NULL,NULL,NULL);
 /*!40000 ALTER TABLE `shipping_orders` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -371,4 +373,4 @@ SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-19 10:46:30
+-- Dump completed on 2026-11-25 16:51:50

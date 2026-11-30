@@ -21,9 +21,18 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Trang chủ',
+          title: 'Tổng hợp kế hoạch',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'home-sharp' : 'home-outline'} color={color} size={24} />
+            <Ionicons name={focused ? 'stats-chart-sharp' : 'stats-chart-outline'} color={color} size={24} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="driverManagement"
+        options={{
+          title: 'Quản lý tài xế',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? 'car-sharp' : 'car-outline'} color={color} size={24} />
           ),
         }}
       />
@@ -34,6 +43,14 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Ionicons name={focused ? 'settings-sharp' : 'settings-outline'} color={color} size={24} />
           ),
+        }}
+      />
+      <Tabs.Screen
+        name="orderManagement"
+        options={{
+          title: 'Chi tiết đơn hàng',
+          tabBarStyle: { display: 'none' },
+          href: null,
         }}
       />
     </Tabs>

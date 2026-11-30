@@ -41,6 +41,7 @@ type DeliveryEvidence = {
 };
 type ApiOrder = Partial<Record<keyof EditableOrder, string | number | null>> & {
   OrderID: number;
+  order_position?: string | null;
 };
 
 const API_URL = "https://freight-application-server.onrender.com/api/v1/orders";
@@ -97,6 +98,7 @@ export default function AccountantOrderManagement() {
   const router = useRouter();
   const { orderId } = useLocalSearchParams<{ orderId: string }>();
   const [form, setForm] = useState<EditableOrder>(emptyOrder);
+  const [orderPosition, setOrderPosition] = useState("");
   const [evidence, setEvidence] = useState<Partial<Record<Endpoint, DeliveryEvidence>>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -128,6 +130,7 @@ export default function AccountantOrderManagement() {
           nextForm[field] = value == null ? "" : String(value);
         }
         setForm(nextForm);
+        setOrderPosition(order.order_position || "");
         setEvidence(Object.fromEntries(
           (data.evidence || []).map((item: DeliveryEvidence) => [item.endpoint, item])
         ));
@@ -342,6 +345,12 @@ export default function AccountantOrderManagement() {
         <Text style={styles.helperText}>
           Chọn Sửa ở đúng thông tin cần điều chỉnh. Các trường khác sẽ được giữ nguyên.
         </Text>
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Vị trí đơn hàng trên toa</Text>
+          <View style={styles.valueRow}>
+            <Text style={styles.value}>{orderPosition || "Chưa cập nhật"}</Text>
+          </View>
+        </View>
         {fields.map((field) => (
           <View key={field.key} style={styles.inputGroup}>
             <Text style={styles.label}>{field.label}</Text>
